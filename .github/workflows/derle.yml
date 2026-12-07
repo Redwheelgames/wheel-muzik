@@ -1,7 +1,10 @@
 name: APK
+
 on: [push, workflow_dispatch]
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,8 +19,7 @@ jobs:
           gradle-version: "8.9"
       - run: unzip -oq "$(ls *.zip | head -n 1)"
       - run: gradle assembleDebug
-        working-directory: WheelMuzik
-      - run: cp WheelMuzik/app/build/outputs/apk/debug/app-debug.apk WheelMuzik.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk WheelMuzik.apk
       - run: gh release create "v${{ github.run_number }}" WheelMuzik.apk --title "WHEEL MUZIK" --notes "APK"
         env:
           GH_TOKEN: ${{ github.token }}
